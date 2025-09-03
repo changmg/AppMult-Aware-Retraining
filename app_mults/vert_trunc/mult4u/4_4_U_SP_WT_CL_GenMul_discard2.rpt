@@ -1,0 +1,141 @@
+ 
+****************************************
+Report : area
+Design : mult_4x4_seq
+Version: O-2018.06-SP1
+Date   : Sun Aug 24 17:48:52 2025
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_INVBUF_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_AO_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_AO_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_OA_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_OA_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SEQ_RVT_TT_ccs_220123 (File: /mnt/std_cells/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.db)
+
+Number of ports:                           17
+Number of nets:                            83
+Number of cells:                           74
+Number of combinational cells:             60
+Number of sequential cells:                14
+Number of macros/black boxes:               0
+Number of buf/inv:                         15
+Number of references:                      20
+
+Combinational area:                  4.286520
+Buf/Inv area:                        0.656100
+Noncombinational area:               4.082400
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                     8.368920
+Total area:                 undefined
+1
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mult_4x4_seq
+Version: O-2018.06-SP1
+Date   : Sun Aug 24 17:48:52 2025
+****************************************
+
+Operating Conditions: PVT_0P7V_25C   Library: asap7sc7p5t_AO_RVT_TT_ccs_211120
+Wire Load Model Mode: top
+
+  Startpoint: in_reg_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: out_reg[7] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  in_reg_reg[2]/CLK (DFFHQNx1_ASAP7_75t_R)                0.00       0.00 r
+  in_reg_reg[2]/QN (DFFHQNx1_ASAP7_75t_R)                59.91      59.91 r
+  U62/Y (AOI22xp33_ASAP7_75t_R)                          22.55      82.46 f
+  U86/Y (INVxp33_ASAP7_75t_R)                            23.91     106.37 r
+  U88/Y (NAND3xp33_ASAP7_75t_R)                          15.79     122.15 f
+  U89/Y (A2O1A1Ixp33_ASAP7_75t_R)                        14.72     136.87 r
+  U90/Y (INVxp33_ASAP7_75t_R)                            18.89     155.75 f
+  U91/SN (HAxp5_ASAP7_75t_R)                             32.20     187.96 f
+  U97/Y (NAND2xp33_ASAP7_75t_R)                          26.84     214.80 r
+  U112/Y (NOR2xp33_ASAP7_75t_R)                          25.51     240.31 f
+  U113/Y (NOR2xp33_ASAP7_75t_R)                          22.77     263.07 r
+  U115/Y (NOR2xp33_ASAP7_75t_R)                          24.46     287.53 f
+  U116/Y (NOR3xp33_ASAP7_75t_R)                          21.72     309.25 r
+  out_reg[7]/D (DFFHQNx1_ASAP7_75t_R)                     0.00     309.25 r
+  data arrival time                                                309.25
+
+  clock clk (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  out_reg[7]/CLK (DFFHQNx1_ASAP7_75t_R)                   0.00    1000.00 r
+  library setup time                                    -19.47     980.53
+  data required time                                               980.53
+  --------------------------------------------------------------------------
+  data required time                                               980.53
+  data arrival time                                               -309.25
+  --------------------------------------------------------------------------
+  slack (MET)                                                      671.28
+
+
+1
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mult_4x4_seq
+Version: O-2018.06-SP1
+Date   : Sun Aug 24 17:48:53 2025
+****************************************
+
+
+Library(s) Used:
+
+    asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_INVBUF_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_AO_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_AO_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_OA_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_OA_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SEQ_RVT_TT_ccs_220123 (File: /mnt/std_cells/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.db)
+
+
+Operating Conditions: PVT_0P7V_25C   Library: asap7sc7p5t_AO_RVT_TT_ccs_211120
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 0.7  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ps
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  =  19.0374 uW   (92%)
+  Net Switching Power  =   1.7665 uW    (8%)
+                         ---------
+Total Dynamic Power    =  20.8039 uW  (100%)
+
+Cell Leakage Power     =   6.3455 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register       1.7990e-02        4.1461e-04        3.1956e+03        1.8408e-02  (  88.46%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  1.0473e-03        1.3519e-03        3.1483e+03        2.4024e-03  (  11.54%)
+--------------------------------------------------------------------------------------------------
+Total          1.9037e-02 mW     1.7665e-03 mW     6.3439e+03 pW     2.0810e-02 mW
+1

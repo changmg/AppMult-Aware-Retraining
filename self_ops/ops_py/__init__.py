@@ -1,12 +1,12 @@
-from .approx_ops import \
-    init_lookup_tables, \
-    approx_gemm_op, \
-    approx_gemm_baseline_op, \
-    approx_conv2d_op, \
-    approx_conv2d_baseline_op
-__all__ = ['init_lookup_tables', 
-           'approx_gemm_op', 
-           'approx_gemm_baseline_op', 
-           'approx_conv2d_op', 
-           'approx_conv2d_baseline_op'
+from .op_wrapper_unsigned import approx_unsigned_gemm_ste, approx_unsigned_linear_op, approx_unsigned_conv2d_op
+from .op_wrapper_signed import approx_int8_gemm_ste, approx_int8_linear_op, approx_int8_conv2d_op, approx_int8_conv2d_withgroup_op
+from .lookuptable import AppMultLookupTables
+__all__ = ['approx_unsigned_gemm_ste',
+           'approx_unsigned_linear_op',
+           'approx_unsigned_conv2d_op',
+           'approx_int8_gemm_ste',
+           'approx_int8_linear_op',
+           'approx_int8_conv2d_op',
+           'approx_int8_conv2d_withgroup_op',
+           'AppMultLookupTables'
           ]

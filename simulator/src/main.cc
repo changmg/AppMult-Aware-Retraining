@@ -13,13 +13,13 @@ using namespace std;
 parser CommPars(int argc, char* argv[]) {
     parser option;
     option.add<string>("appMult", '\0', "path to approximate multiplier (BLIF file in SOP format is recommended)", true);
-    option.add<string>("outputFolder", '\0', "path to output folder", false, "./tmp/");
+    option.add<int>("signed", 's', "use signed multiplier (default: 0)", false, 0);
     option.parse_check(argc, argv);
     return option;
 }
 
 
-void Simulate(string& appMult, string& outputFolder) {
+void Simulate(string& appMult, int signedMult) {
     NetMan circuit(appMult);
     int nPi = circuit.GetPiNum();
     assert(nPi <= 20 && nPi % 2 == 0);
@@ -34,37 +34,55 @@ void Simulate(string& appMult, string& outputFolder) {
     int maxValuePlus1 = 1 << bitWidth;
     vector<vector<int>> lut(maxValuePlus1, vector<int>(maxValuePlus1, 0));
     for (int i = 0; i < nFrame; i++) {
-        int opA = static_cast<int>(simulator.GetInp(i, 0, bitWidth - 1, false));
-        int opB = static_cast<int>(simulator.GetInp(i, bitWidth, nPi - 1, false));
-        lut[opA][opB] = static_cast <int>(simulator.GetOutpFast(i, false));
-        // // check correctness using unsigned accurate multiplier
+        int opA = static_cast<int>(simulator.GetInp(i, 0, bitWidth - 1, signedMult));
+        int opB = static_cast<int>(simulator.GetInp(i, bitWidth, nPi - 1, signedMult));
+        int opAIdx = static_cast<int>(simulator.GetInp(i, 0, bitWidth - 1, false));
+        int opBIdx = static_cast<int>(simulator.GetInp(i, bitWidth, nPi - 1, false));
+        lut[opAIdx][opBIdx] = static_cast <int>(simulator.GetOutpFast(i, signedMult));
+        // check correctness using unsigned accurate multiplier
         // auto refRes = opA * opB;
-        // if (res != refRes) {
-        //     cout << "Error: " << opA << " * " << opB << " = " << res << " != " << refRes << endl;
+        // if (lut[opAIdx][opBIdx] != refRes) {
+        //     cout << "Error: " << opA << " * " << opB << " = " << lut[opAIdx][opBIdx] << " != " << refRes << endl;
         //     assert(0);
         // }
     }
 
     double sumER = 0.0, sumMED = 0.0, sumMSE = 0.0;
+    ll maxED = 0;
     double totalCount = maxValuePlus1 * maxValuePlus1;
-    for (int opA = 0; opA < maxValuePlus1; opA++) {
-        for (int opB = 0; opB < maxValuePlus1; opB++) {
+    for (int opAIdx = 0; opAIdx < maxValuePlus1; opAIdx++) {
+        for (int opBIdx = 0; opBIdx < maxValuePlus1; opBIdx++) {
             // cout << opA << " " << opB << " " << lut[opA][opB] << endl;
+            int opA = opAIdx;
+            if (signedMult && opAIdx >= (1 << (bitWidth - 1)))
+                opA = -(1 << bitWidth) + opAIdx;
+            int opB = opBIdx;
+            if (signedMult && opBIdx >= (1 << (bitWidth - 1)))
+                opB = -(1 << bitWidth) + opBIdx;
             int ref = opA * opB;
-            sumER += (ref != lut[opA][opB]);
-            sumMED += abs(ref - lut[opA][opB]);
-            sumMSE += pow(ref - lut[opA][opB], 2);
+            sumER += (ref != lut[opAIdx][opBIdx]);
+            sumMED += abs(ref - lut[opAIdx][opBIdx]);
+            sumMSE += pow(ref - lut[opAIdx][opBIdx], 2);
+            maxED = max(maxED, (ll)abs(ref - lut[opAIdx][opBIdx]));
+            // assert(sumER == 0 && sumMED == 0 && sumMSE == 0); // ensure no error
         }
     }
     cout << "INFO: Error rate: " << sumER / totalCount << endl;
     cout << "INFO: Mean error distance: " << sumMED / totalCount << endl;
     cout << "INFO: Normalized mean error distance: " << sumMED / totalCount / (totalCount) << endl;
     cout << "INFO: Mean square error: " << sumMSE / totalCount << endl;
+    cout << "INFO: Max error distance: " << maxED << endl;
     cout << "LUT for approximate multiplier:" << endl;
 
-    for (int opA = 0; opA < maxValuePlus1; opA++) {
-        for (int opB = 0; opB < maxValuePlus1; opB++) {
-            cout << opA << " " << opB << " " << lut[opA][opB] << endl;
+    for (int opAIdx = 0; opAIdx < maxValuePlus1; opAIdx++) {
+        for (int opBIdx = 0; opBIdx < maxValuePlus1; opBIdx++) {
+            int opA = opAIdx;
+            if (signedMult && opAIdx >= (1 << (bitWidth - 1)))
+                opA = -(1 << bitWidth) + opAIdx;
+            int opB = opBIdx;
+            if (signedMult && opBIdx >= (1 << (bitWidth - 1)))
+                opB = -(1 << bitWidth) + opBIdx;
+            cout << opA << " " << opB << " " << lut[opAIdx][opBIdx] << endl;
             // int ref = opA * opB;
             // sumER += (ref != lut[opA][opB]);
             // sumMED += abs(ref - lut[opA][opB]);
@@ -113,12 +131,10 @@ int main(int argc, char* argv[]) {
     // parse options
     parser option = CommPars(argc, argv);
     string appMult = option.get<string>("appMult");
-    string outputFolder = option.get<string>("outputFolder");
+    int signedMult = option.get<int>("signed");
 
     // simulate approximate multiplier
-    Simulate(appMult, outputFolder);
-
-    // Test();
+    Simulate(appMult, signedMult);
 
     // stop abc engine
     GlobStopAbc();

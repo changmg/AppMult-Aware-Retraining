@@ -1,0 +1,148 @@
+ 
+****************************************
+Report : area
+Design : mult_8x8_seq
+Version: O-2018.06-SP1
+Date   : Mon Sep  1 20:33:35 2025
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    asap7sc7p5t_AO_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_AO_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_OA_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_OA_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_INVBUF_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SEQ_RVT_TT_ccs_220123 (File: /mnt/std_cells/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.db)
+
+Number of ports:                           33
+Number of nets:                           183
+Number of cells:                          168
+Number of combinational cells:            146
+Number of sequential cells:                22
+Number of macros/black boxes:               0
+Number of buf/inv:                         31
+Number of references:                      20
+
+Combinational area:                 11.634840
+Buf/Inv area:                        1.355940
+Noncombinational area:               6.415200
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                    18.050040
+Total area:                 undefined
+1
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mult_8x8_seq
+Version: O-2018.06-SP1
+Date   : Mon Sep  1 20:33:35 2025
+****************************************
+
+Operating Conditions: PVT_0P7V_25C   Library: asap7sc7p5t_AO_RVT_TT_ccs_211120
+Wire Load Model Mode: top
+
+  Startpoint: w_reg_reg[6]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: out_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  w_reg_reg[6]/CLK (DFFHQNx1_ASAP7_75t_R)                 0.00       0.00 r
+  w_reg_reg[6]/QN (DFFHQNx1_ASAP7_75t_R)                 52.11      52.11 f
+  U216/Y (NAND2xp33_ASAP7_75t_R)                         53.23     105.34 r
+  U247/SN (FAx1_ASAP7_75t_R)                             91.44     196.77 f
+  U260/SN (FAx1_ASAP7_75t_R)                             80.57     277.34 f
+  U266/SN (FAx1_ASAP7_75t_R)                             60.70     338.04 f
+  U271/SN (HAxp5_ASAP7_75t_R)                            36.31     374.35 f
+  U274/Y (INVxp33_ASAP7_75t_R)                           19.35     393.71 r
+  U275/SN (HAxp5_ASAP7_75t_R)                            31.24     424.95 r
+  U276/Y (NOR2xp33_ASAP7_75t_R)                          20.44     445.39 f
+  U277/Y (NOR2xp33_ASAP7_75t_R)                          22.76     468.15 r
+  U279/Y (NOR2xp33_ASAP7_75t_R)                          22.64     490.79 f
+  U280/Y (NOR2xp33_ASAP7_75t_R)                          22.14     512.93 r
+  U282/Y (NOR2xp33_ASAP7_75t_R)                          22.48     535.41 f
+  U283/Y (NOR2xp33_ASAP7_75t_R)                          22.11     557.52 r
+  U285/Y (NOR2xp33_ASAP7_75t_R)                          22.47     579.99 f
+  U286/Y (NOR2xp33_ASAP7_75t_R)                          22.10     602.09 r
+  U288/Y (NOR2xp33_ASAP7_75t_R)                          23.81     625.90 f
+  U290/Y (NOR4xp25_ASAP7_75t_R)                          29.09     655.00 r
+  out_reg[15]/D (DFFHQNx1_ASAP7_75t_R)                    0.00     655.00 r
+  data arrival time                                                655.00
+
+  clock clk (rise edge)                                1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  out_reg[15]/CLK (DFFHQNx1_ASAP7_75t_R)                  0.00    1000.00 r
+  library setup time                                    -15.25     984.75
+  data required time                                               984.75
+  --------------------------------------------------------------------------
+  data required time                                               984.75
+  data arrival time                                               -655.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                      329.75
+
+
+1
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mult_8x8_seq
+Version: O-2018.06-SP1
+Date   : Mon Sep  1 20:33:35 2025
+****************************************
+
+
+Library(s) Used:
+
+    asap7sc7p5t_AO_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_AO_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_SIMPLE_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_OA_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_OA_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_INVBUF_RVT_TT_ccs_211120 (File: /mnt/std_cells/asap7sc7p5t_INVBUF_RVT_TT_ccs_211120.db)
+    asap7sc7p5t_SEQ_RVT_TT_ccs_220123 (File: /mnt/std_cells/asap7sc7p5t_SEQ_RVT_TT_ccs_220123.db)
+
+
+Operating Conditions: PVT_0P7V_25C   Library: asap7sc7p5t_AO_RVT_TT_ccs_211120
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 0.7  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ps
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  =  32.7040 uW   (85%)
+  Net Switching Power  =   5.9072 uW   (15%)
+                         ---------
+Total Dynamic Power    =  38.6112 uW  (100%)
+
+Cell Leakage Power     =  14.2589 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register       2.8806e-02        6.2469e-04        5.0368e+03        2.9436e-02  (  76.21%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  3.8980e-03        5.2825e-03        9.2205e+03        9.1897e-03  (  23.79%)
+--------------------------------------------------------------------------------------------------
+Total          3.2704e-02 mW     5.9072e-03 mW     1.4257e+04 pW     3.8625e-02 mW
+1

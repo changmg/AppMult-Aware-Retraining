@@ -5,7 +5,7 @@ tflogs/*
 lenet5*
 checkpoint
 *.bin
-build/*
+**/build/*
 .vscode/*
 tmp/*
 *.pyc
@@ -19,3 +19,11 @@ data/*
 abc.history
 script/batch_cifar10_icc.py
 script/batch_tune_param_hws_icc.py
+state_dicts/*
+**/cache/*
+llm/output/block_ap_models/*
+*.pth
+std_cells/*.lib
+alib-52/
+*.svf
+command.log

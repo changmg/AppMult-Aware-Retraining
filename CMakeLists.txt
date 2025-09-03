@@ -7,5 +7,5 @@ cmake_minimum_required(VERSION 3.16)
 project(simulator)
 
 # Add sub directories
-add_subdirectory(simulator/abc)
+# add_subdirectory(simulator/abc)
 add_subdirectory(simulator)
