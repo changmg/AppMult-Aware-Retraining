@@ -149,3 +149,7 @@ https://github.com/changmg/AppMult-Aware-Retraining/blob/master/self_ops/src/app
 
 For example, if you want to test 8-bit AppMults, modify the CUDA code to "#define QUANTIZATION_BIT 8" and re-compile.
 Meanwhile, you also need to specify the *-b* option in the *app_train.py* to 8 (if you are testing 8-bit AppMults).
+
+## Acknowledgement
+Special thanks to the authors of the mirconet project, https://github.com/666DZY666/micronet,
+which provides a very useful reference for quantization-aware training.
